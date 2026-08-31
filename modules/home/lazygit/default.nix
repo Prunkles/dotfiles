@@ -5,10 +5,19 @@
     {
       home.packages = [
         pkgs.delta
-        pkgs.lazygit
       ];
-      xdg.configFile = {
-        "lazygit".source = ./_config/lazygit;
+      programs.lazygit = {
+        enable = true;
+        settings = {
+          git = {
+            diffRenderers = [
+              {
+                colorArgs = "always";
+                command = "delta --dark --paging=never";
+              }
+            ];
+          };
+        };
       };
       programs.zsh.shellAliases = {
         "lg" = "lazygit";
